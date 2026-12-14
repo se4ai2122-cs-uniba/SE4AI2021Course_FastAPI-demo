@@ -1,11 +1,11 @@
 """Main script: it includes our API initialization and endpoints."""
 
 import pickle
+from contextlib import asynccontextmanager
 from datetime import datetime
 from functools import wraps
 from http import HTTPStatus
 from pathlib import Path
-from typing import Dict, List
 
 from fastapi import FastAPI, Request, Response
 
@@ -13,13 +13,39 @@ from app.monitoring import instrumentator
 from app.schemas import IrisType, PredictPayload
 
 MODELS_DIR = Path("models/")
-model_wrappers_list: List[dict] = []
+model_wrappers_list: list[dict] = []
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Context manager to handle application lifespan events.
+
+    Used to load all pickled models found in `MODELS_DIR` and add them to `models_list`
+    """
+
+    # Load all models
+    model_paths = [
+        filename for filename in MODELS_DIR.iterdir() if filename.suffix == ".pkl"
+    ]
+
+    for path in model_paths:
+        # Blocking I/O is fine here: it runs once, before the server accepts requests
+        with open(path, "rb") as file:  # noqa: ASYNC230
+            model_wrapper = pickle.load(file)
+            model_wrappers_list.append(model_wrapper)
+
+    yield
+
+    # Clean up the models list
+    model_wrappers_list.clear()
+
 
 # Define application
 app = FastAPI(
     title="Yet another Iris example",
     description="This API lets you make predictions on the Iris dataset using a couple of simple models.",
     version="0.1",
+    lifespan=lifespan,
 )
 instrumentator.instrument(app).expose(app, include_in_schema=False, should_gzip=True)
 
@@ -37,7 +63,7 @@ def construct_response(f):
             "method": request.method,
             "status-code": results["status-code"],
             "timestamp": datetime.now().isoformat(),
-            "url": request.url._url,
+            "url": str(request.url),
         }
 
         # Add data
@@ -47,20 +73,6 @@ def construct_response(f):
         return response
 
     return wrap
-
-
-@app.on_event("startup")
-def _load_models():
-    """Loads all pickled models found in `MODELS_DIR` and adds them to `models_list`"""
-
-    model_paths = [
-        filename for filename in MODELS_DIR.iterdir() if filename.suffix == ".pkl"
-    ]
-
-    for path in model_paths:
-        with open(path, "rb") as file:
-            model_wrapper = pickle.load(file)
-            model_wrappers_list.append(model_wrapper)
 
 
 @app.get("/", tags=["General"])  # path operation decorator
@@ -87,7 +99,7 @@ def _health():
 @app.get("/models", tags=["Prediction"])
 @construct_response
 def _get_models_list(request: Request):
-    """Return the lsit of available models"""
+    """Return the list of available models"""
 
     available_models = [
         {
