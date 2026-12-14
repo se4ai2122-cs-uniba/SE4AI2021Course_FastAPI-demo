@@ -90,10 +90,14 @@ def _index(request: Request):
 
 @app.get("/health", tags=["General"])
 @construct_response
-def _health():
+def _health(request: Request):
     """Health check endpoint."""
 
-    return {"status": "healthy"}
+    return {
+        "message": HTTPStatus.OK.phrase,
+        "status-code": HTTPStatus.OK,
+        "data": {"status": "healthy"},
+    }
 
 
 @app.get("/models", tags=["Prediction"])
