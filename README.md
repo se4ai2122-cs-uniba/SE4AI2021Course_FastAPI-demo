@@ -97,4 +97,5 @@ docker compose up -d
 ```
 
 Then, we can access the Prometheus dashboard at [localhost:9090](http://localhost:9090) and the Grafana dashboard at [localhost:4444](http://localhost:4444). The default credentials for Grafana are `admin` for the username and `admin_password` for the password.
+Grafana is provisioned automatically with a Prometheus data source and the example dashboards found in `grafana/provisioning/dashboards/`.
 Docker compose also starts a locust service that can be accessed at [localhost:8089](http://localhost:8089) to perform load tests on the API.

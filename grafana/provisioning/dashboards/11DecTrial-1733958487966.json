@@ -18,13 +18,13 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": 1,
+  "id": null,
   "links": [],
   "panels": [
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "be6myf7rw5jwgd"
+        "uid": "prometheus"
       },
       "description": "Total incoming HTTP requests",
       "fieldConfig": {
@@ -93,7 +93,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "be6myf7rw5jwgd"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -159,7 +159,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "be6myf7rw5jwgd"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -240,7 +240,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "be6myf7rw5jwgd"
+            "uid": "prometheus"
           },
           "disableTextWrap": false,
           "editorMode": "builder",
@@ -259,7 +259,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "be6myf7rw5jwgd"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -334,7 +334,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "be6myf7rw5jwgd"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -409,7 +409,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "be6myf7rw5jwgd"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
