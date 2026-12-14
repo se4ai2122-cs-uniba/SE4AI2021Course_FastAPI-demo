@@ -13,7 +13,9 @@ instrumentator = Instrumentator(
     should_group_status_codes=True,
     should_ignore_untemplated=True,
     should_instrument_requests_inprogress=True,
-    excluded_handlers=["/metrics"],
+    # Requests to /metrics (Prometheus scrapes) and /health (Docker health checks) come from
+    # the infrastructure, not from users: don't let them inflate the request metrics
+    excluded_handlers=["/metrics", "/health"],
     inprogress_name="fastapi_inprogress",
     inprogress_labels=True,
 )
