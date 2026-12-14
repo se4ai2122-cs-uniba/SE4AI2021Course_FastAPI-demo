@@ -8,3 +8,7 @@ datasources:
     url: http://prometheus:9090
     isDefault: true
     editable: false
+    jsonData:
+      # Must match the scrape interval of the fastapi job in prometheus.yml:
+      # Grafana uses it to compute $__rate_interval
+      timeInterval: 5s
