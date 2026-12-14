@@ -11,5 +11,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "locust>=2.48.0",
     "ruff>=0.17.5",
 ]
