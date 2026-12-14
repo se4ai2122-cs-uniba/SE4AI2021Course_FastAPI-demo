@@ -1,5 +1,5 @@
 # Set base image
-FROM python:3.10.15-slim-bookworm
+FROM python:3.11-slim-bookworm
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
