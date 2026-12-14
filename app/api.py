@@ -7,7 +7,7 @@ from functools import wraps
 from http import HTTPStatus
 from pathlib import Path
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 
 from app.monitoring import instrumentator
 from app.schemas import IrisType, PredictPayload
@@ -164,8 +164,9 @@ def _predict(request: Request, response: Response, type: str, payload: PredictPa
         response.headers["X-model-type"] = type
         response.headers["X-model-prediction"] = str(prediction)
     else:
-        response_payload = {
-            "message": "Model not found",
-            "status-code": HTTPStatus.BAD_REQUEST,
-        }
+        # Raising an HTTPException sets the actual HTTP status code of the response:
+        # a status code written only in the response body is invisible to monitoring tools
+        raise HTTPException(
+            status_code=HTTPStatus.NOT_FOUND, detail=f"Model '{type}' not found"
+        )
     return response_payload
