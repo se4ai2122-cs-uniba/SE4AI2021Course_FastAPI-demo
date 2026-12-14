@@ -120,12 +120,17 @@ The following services are now available:
 | Grafana    | [localhost:4444](http://localhost:4444) | Dashboards; log in with username `admin` and password `admin_password` |
 | Locust     | [localhost:8089](http://localhost:8089) | Load testing web UI                                                    |
 
-Grafana is provisioned automatically with a Prometheus data source and the example dashboards found in `grafana/provisioning/dashboards/`: you can find them under *Dashboards* in the Grafana menu.
+Grafana is provisioned automatically with a Prometheus data source and the *Iris API* dashboard (defined in `grafana/provisioning/dashboards/iris-api.json`): you can find it under *Dashboards* in the Grafana menu. It has two sections:
+
+- **Service health**: request rate, error rate and latency of the API (the so-called *RED* metrics: Rate, Errors, Duration);
+- **Model behaviour**: how predictions are split between the two models and, for each model, how often each Iris class is predicted, also over time.
+
+Hover over the ⓘ icon next to a panel title to read what the panel shows. To see the query behind a panel, open its menu and choose *Edit*.
 
 ### Generate some traffic
 
-The dashboards stay empty until the API receives some requests. To simulate users, open the Locust UI at [localhost:8089](http://localhost:8089), choose the number of users and the ramp-up rate (the host is already set to the API service), and click *Start*.
-The simulated users behave as described in `locust/locustfile.py`. While the test is running, the charts in Grafana are updated in real time.
+The dashboard stays empty until the API receives some requests. To simulate users, open the Locust UI at [localhost:8089](http://localhost:8089), choose the number of users and the ramp-up rate (the host is already set to the API service), and click *Start*.
+The simulated users behave as described in `locust/locustfile.py`. Some of their requests deliberately ask for a model that does not exist, so the *Error rate* panel has something to show. While the test is running, the charts in Grafana are updated in real time.
 
 ### Inspect the logs
 
