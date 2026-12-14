@@ -5,4 +5,4 @@ RUN pip install locust
 
 EXPOSE 8089
 
-CMD ["locust", "--host", "${TARGET_HOST}"]
+CMD ["locust"]
