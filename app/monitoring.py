@@ -45,6 +45,9 @@ instrumentator.add(
         should_include_status=True,
         metric_namespace=NAMESPACE,
         metric_subsystem=SUBSYSTEM,
+        # A prediction takes about a millisecond: buckets must be fine-grained in that range,
+        # or every request would fall into the first bucket and percentiles would be meaningless
+        buckets=(0.0005, 0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1),
     )
 )
 instrumentator.add(
