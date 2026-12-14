@@ -1,9 +1,11 @@
 import os
 from typing import Callable
 
-from prometheus_client import Histogram
+from prometheus_client import Counter
 from prometheus_fastapi_instrumentator import Instrumentator, metrics
 from prometheus_fastapi_instrumentator.metrics import Info
+
+from app.schemas import IrisType
 
 # Let's use environment variables METRICS_NAMESPACE and METRICS_SUBSYSTEM for logical grouping of metrics
 NAMESPACE = os.environ.get("METRICS_NAMESPACE", "fastapi")
@@ -64,32 +66,38 @@ instrumentator.add(
 
 
 # ----- custom metrics -----
-def model_output(
-    metric_name: str = "model_output",
-    metric_doc: str = "Output value of model",
+def model_predictions(
+    metric_name: str = "predictions",
+    metric_doc: str = "Number of predictions, by model and predicted class",
     metric_namespace: str = "",
     metric_subsystem: str = "",
-    buckets=(0, 1, 2),
+    model_types=("SVC", "LogisticRegression"),
 ) -> Callable[[Info], None]:
-    METRIC = Histogram(
+    # The model output is a class label, not a measured quantity: a counter with one series
+    # per (model, class) pair tells directly how many times each class has been predicted
+    METRIC = Counter(
         metric_name,
         metric_doc,
-        labelnames=["model_type"],
-        buckets=buckets,
+        labelnames=["model_type", "predicted_class"],
         namespace=metric_namespace,
         subsystem=metric_subsystem,
     )
-    METRIC.labels("SVC")
-    METRIC.labels("LogisticRegression")
+    # Initialize every series to 0, so that classes never predicted yet still show up
+    for model_type in model_types:
+        for iris_type in IrisType:
+            METRIC.labels(model_type, iris_type.name)
 
     def instrumentation(info: Info) -> None:
-        if info.modified_handler == "/models/{type}":
-            predicted_flower_type = info.response.headers.get("X-model-prediction") # type: ignore
-            model_type = info.response.headers.get("X-model-type") # type: ignore
-            if predicted_flower_type:
-                METRIC.labels(model_type).observe(float(predicted_flower_type))
+        if info.modified_handler == "/models/{type}" and info.response:
+            prediction = info.response.headers.get("X-model-prediction")
+            model_type = info.response.headers.get("X-model-type")
+            if prediction is not None and model_type:
+                predicted_class = IrisType(int(prediction)).name
+                METRIC.labels(model_type, predicted_class).inc()
 
     return instrumentation
 
 
-instrumentator.add(model_output(metric_namespace=NAMESPACE, metric_subsystem=SUBSYSTEM))
+instrumentator.add(
+    model_predictions(metric_namespace=NAMESPACE, metric_subsystem=SUBSYSTEM)
+)
