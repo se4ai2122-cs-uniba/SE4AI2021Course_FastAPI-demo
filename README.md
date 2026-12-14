@@ -86,3 +86,27 @@ We can access the [Swagger UI](https://swagger.io/tools/swagger-ui/) for our doc
   "petal_width": 0.3
 }
 ```
+
+## Load testing
+
+The `locustfile.py` at the project root defines a load test written with [Locust](https://locust.io), which is installed as a development dependency by `uv sync`. Each simulated user waits 1 to 5 seconds between requests and:
+
+- calls the `/` endpoint (weight 1);
+- requests a prediction from the `LogisticRegression` model (weight 5);
+- requests a prediction from the `SVC` model (weight 5).
+
+First, [launch the server](#launch-the-server). Then, in a second terminal, start Locust from the project root:
+
+```bash
+uv run locust --host http://localhost:8000
+```
+
+Open the Locust web UI at [localhost:8089](http://localhost:8089), choose the number of users and the spawn rate, and start the test. The UI reports request rates, response times and failures in real time.
+
+To run the test without the web UI, e.g. for 50 users spawned at 5 users/second for 1 minute:
+
+```bash
+uv run locust --host http://localhost:8000 --headless -u 50 -r 5 -t 1m
+```
+
+**Observation**. Locust picks up `locustfile.py` automatically when it is in the current directory; use `-f <path>` to point it to a different file.
