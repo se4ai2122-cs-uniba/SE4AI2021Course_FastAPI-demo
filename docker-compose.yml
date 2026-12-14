@@ -17,7 +17,7 @@ services:
 
   # Prometheus for metrics collection
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.17.0
     ports:
       - "9090:9090"
     volumes:
@@ -33,7 +33,7 @@ services:
 
   # Grafana for metrics visualization
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.0
     ports:
       - "4444:3000"
     environment:
