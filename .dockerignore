@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.vscode
+.venv
+**/__pycache__
+**/*.pyc
+.ruff_cache
+
+# Monitoring stack and load testing: not needed inside the API image
+grafana
+locust
+prometheus.yml
+docker-compose.yml
+.dockerignore
