@@ -752,7 +752,7 @@
     {
       "type": "piechart",
       "id": 11,
-      "title": "Predictions per model",
+      "title": "Model usage",
       "description": "How the predictions in the selected time range are split between the models.",
       "datasource": {
         "type": "prometheus",
@@ -760,7 +760,7 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
+        "w": 6,
         "x": 0,
         "y": 23
       },
@@ -787,7 +787,38 @@
           "decimals": 0,
           "mappings": []
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SVC"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "dark-green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LogisticRegression"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "light-green"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "pieType": "pie",
@@ -795,13 +826,10 @@
           "percent"
         ],
         "legend": {
-          "displayMode": "table",
-          "placement": "right",
+          "displayMode": "list",
+          "placement": "bottom",
           "showLegend": true,
-          "values": [
-            "value",
-            "percent"
-          ]
+          "values": []
         },
         "tooltip": {
           "mode": "single",
@@ -819,7 +847,7 @@
     {
       "type": "bargauge",
       "id": 12,
-      "title": "SVC: predicted classes",
+      "title": "SVC predictions",
       "description": "How many times the SVC model predicted each class in the selected time range.",
       "datasource": {
         "type": "prometheus",
@@ -827,8 +855,8 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
-        "x": 8,
+        "w": 9,
+        "x": 6,
         "y": 23
       },
       "targets": [
@@ -915,6 +943,10 @@
       "options": {
         "displayMode": "basic",
         "orientation": "horizontal",
+        "text": {
+          "titleSize": 16,
+          "valueSize": 20
+        },
         "namePlacement": "left",
         "showUnfilled": true,
         "valueMode": "color",
@@ -934,7 +966,7 @@
     {
       "type": "bargauge",
       "id": 13,
-      "title": "Logistic Regression: predicted classes",
+      "title": "Logistic Regression predictions",
       "description": "How many times the LogisticRegression model predicted each class in the selected time range.",
       "datasource": {
         "type": "prometheus",
@@ -942,8 +974,8 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
-        "x": 16,
+        "w": 9,
+        "x": 15,
         "y": 23
       },
       "targets": [
@@ -1030,6 +1062,10 @@
       "options": {
         "displayMode": "basic",
         "orientation": "horizontal",
+        "text": {
+          "titleSize": 16,
+          "valueSize": 20
+        },
         "namePlacement": "left",
         "showUnfilled": true,
         "valueMode": "color",
@@ -1049,7 +1085,7 @@
     {
       "type": "timeseries",
       "id": 14,
-      "title": "SVC: class mix over time",
+      "title": "SVC class mix over time",
       "description": "Share of each predicted class among the SVC predictions over time. A sudden change in this mix can be a sign that the input data is drifting.",
       "datasource": {
         "type": "prometheus",
@@ -1175,7 +1211,7 @@
     {
       "type": "timeseries",
       "id": 15,
-      "title": "Logistic Regression: class mix over time",
+      "title": "Logistic Regression class mix over time",
       "description": "Share of each predicted class among the LogisticRegression predictions over time. A sudden change in this mix can be a sign that the input data is drifting.",
       "datasource": {
         "type": "prometheus",
