@@ -11,5 +11,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "evidently>=0.7.23",
+    "ipykernel>=7.4.0",
+    "pandas<3", # evidently 0.7.23 is not compatible with pandas 3
     "ruff>=0.17.5",
 ]
