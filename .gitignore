@@ -3,6 +3,9 @@
 # Python
 .python-version
 
+# Drift reports exported from the notebooks
+notebooks/*.html
+
 # Created by https://www.toptal.com/developers/gitignore/api/macos,visualstudiocode,python
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,visualstudiocode,python
 

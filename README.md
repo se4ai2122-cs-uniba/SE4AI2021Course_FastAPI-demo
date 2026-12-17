@@ -86,3 +86,30 @@ We can access the [Swagger UI](https://swagger.io/tools/swagger-ui/) for our doc
   "petal_width": 0.3
 }
 ```
+
+## Drift detection with Evidently
+
+The data received in production may gradually become different from the data used to train our models: this is called *data drift*. The notebook `notebooks/drift-detection with evidently.ipynb` shows how to detect it using [Evidently](https://docs.evidentlyai.com/introduction).
+
+In the notebook, the training data is compared with three simulated batches of production data:
+
+| Scenario         | What happens                                              | Is there a drift? | Does the model still work? |
+| ---------------- | --------------------------------------------------------- | ----------------- | -------------------------- |
+| Baseline         | Flowers are similar to those in the training data         | No                | Yes                        |
+| Inches           | A client sends measurements in inches, not in centimeters | Yes               | No                         |
+| Mostly virginica | One species becomes much more frequent than the others    | Yes               | Yes                        |
+
+### Run the notebook
+
+Evidently is installed by `uv sync`, together with the other project requirements. Then, you can either:
+
+- open the notebook in VS Code and select the Python interpreter in `.venv` as kernel;
+- or launch JupyterLab, and open the notebook from there:
+
+  ```bash
+  uv run --with jupyterlab jupyter lab
+  ```
+
+Evidently reports are interactive: expand a feature to compare its distribution in the two datasets, or open the *Tests* tab to see which checks failed.
+
+The last cells show how to automate the check, and save a report to `notebooks/drift-report.html`. You can open this file in any browser.
